@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: deleteme-load-generator
+spec:
+  restartPolicy: Never
+  containers:
+  - name: busybox
+    image: busybox
+    command: ["/bin/sh","-c"]
+    args:
+      - |
+        while true; do
+          wget -q -O- http://deleteme-hpa-example-svc;
+          sleep 0.0001;
+        done

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: deleteme-cm-example
+data:
+  year: "2025"
+  city: "Madrid"

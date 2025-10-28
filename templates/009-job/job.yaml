@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: deleteme-example
+spec:
+  template:
+    spec:
+      containers:
+      - name: busybox
+        image: busyboxonfwbofew
+        command: ["echo", "This is a message from the past"]
+      restartPolicy: Never
