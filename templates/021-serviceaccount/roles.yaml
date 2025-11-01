@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: demo
+rules:
+- apiGroups: [""] # define de qué grupo son los recursos listados en resources. El grupo "" es el grupo core de Kubernetes, incluye recursos como pods, services, configmaps, etc.
+  resources: ["pods"] 
+  verbs: ["get", "list"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-pods-binding
+  namespace: demo
+subjects:
+- kind: ServiceAccount
+  name: deleteme-sa
+  namespace: demo
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io

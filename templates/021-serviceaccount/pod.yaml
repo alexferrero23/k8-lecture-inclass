@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: deleteme-pod
+  namespace: demo
+spec:
+  serviceAccountName: deleteme-sa
+  containers:
+  - name: backend
+    image: nginx
+ 

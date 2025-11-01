@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stress-tester
+  namespace: dog-shelter-ns
+spec:
+  containers:
+    - name: stress
+      image: busybox
+      command:
+        - sh
+        - -c
+        - |
+          echo "Starting stress test..."
+          while true; do
+            wget -q -O- http://dog-shelter-app:8000/dogs > /dev/null
+          done
+  restartPolicy: Never
